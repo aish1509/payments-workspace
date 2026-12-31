@@ -1,0 +1,19 @@
+.row {
+  height: 48px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background: var(--line);
+  animation: pulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    animation: none;
+  }
+}

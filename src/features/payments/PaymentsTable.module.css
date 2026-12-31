@@ -1,0 +1,101 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.table thead th,
+.table thead td {
+  padding-block: 4px;
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.table thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+}
+
+.table thead button:hover {
+  text-decoration: underline;
+}
+
+.table thead button span {
+  width: 12px;
+  font-size: 11px;
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.table tbody tr[data-selected='true'] {
+  background: var(--mint);
+}
+
+.table .checkbox {
+  width: 48px;
+  padding: 0;
+}
+
+/* The label fills the cell, which makes the checkbox easier to tap. */
+.checkbox label {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.table .amount {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.secondary {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.secondary::first-letter {
+  text-transform: uppercase;
+}
+
+.narrowOnly {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .table .wideOnly {
+    display: none;
+  }
+
+  .narrowOnly {
+    display: block;
+    margin-top: 4px;
+  }
+
+  .table th,
+  .table td {
+    padding-inline: 6px;
+  }
+}
