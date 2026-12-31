@@ -1,0 +1,19 @@
+.panel {
+  margin-top: 28px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 20px;
+  background: var(--red-light);
+}
+
+.panel form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: 420px;
+  margin-top: 20px;
+}
+
+.panel form > div {
+  width: 100%;
+}
