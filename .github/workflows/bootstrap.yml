@@ -22,13 +22,12 @@ jobs:
       - run: npm test 2>&1 | tail -250
         if: always()
         shell: bash
-      - run: npx vite build 2>&1 | tail -20 && npm run build-storybook 2>&1 | tail -20
+      - run: npx vite build 2>&1 | tail -12 && npm run build-storybook 2>&1 | tail -20
         if: always()
         shell: bash
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: output
-          path: |
-            package-lock.json
-            dist
+      - if: always()
+        run: |
+          mkdir /tmp/out && cp -r package-lock.json dist /tmp/out/
+          cd /tmp/out && git init -q -b ci-output && git add -A -f
+          git -c user.name=ci -c user.email=ci@example.com commit -qm "Build output"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-output

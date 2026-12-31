@@ -96,7 +96,7 @@ export function PaymentDetailsPage() {
           {payment.status !== 'failed' && (
             <Button
               variant="secondary"
-              isBusy={pauseRequest.isLoading}
+              isBusy={pauseRequest.isLoading || isFetching}
               onClick={() =>
                 updatePayments({ action: isPaused ? 'resume' : 'pause', ids: [payment.id] })
               }

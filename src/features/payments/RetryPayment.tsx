@@ -31,7 +31,7 @@ export function RetryPayment({ payment, onSuccess }: RetryPaymentProps) {
   const currentMethodWorks = usableMethods.some((method) => method.id === payment.methodId);
   const [methodId, setMethodId] = useState(currentMethodWorks ? payment.methodId : '');
   const [fieldError, setFieldError] = useState('');
-  const [retryPayment, { isLoading, error }] = useRetryPaymentMutation();
+  const [retryPayment, { isLoading, isSuccess, error }] = useRetryPaymentMutation();
 
   const { title, text } = advice[payment.failureReason ?? 'bank_declined'];
 
@@ -75,7 +75,8 @@ export function RetryPayment({ payment, onSuccess }: RetryPaymentProps) {
             </select>
           )}
         </Field>
-        <Button type="submit" isBusy={isLoading} busyLabel="Trying again…">
+        {/* Stay busy after it works, until this panel closes, so nobody can pay twice. */}
+        <Button type="submit" isBusy={isLoading || isSuccess} busyLabel="Trying again…">
           Pay {formatMoney(payment.amount)}
         </Button>
       </form>
