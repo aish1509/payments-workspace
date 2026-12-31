@@ -1,0 +1,11 @@
+import{j as e}from"./jsx-runtime-u17CrQMm.js";import{r as c}from"./iframe-B1xECs7u.js";import"./preload-helper-PPVm8Dsz.js";const p="_field_1qaet_1",m="_hint_1qaet_11",h="_input_1qaet_16",g="_error_1qaet_32",r={field:p,hint:m,input:h,error:g};function o({label:t,hint:a,error:n,children:l}){const i=c.useId(),s=`${i}-hint`,d=`${i}-error`,u=[a&&s,n&&d].filter(Boolean).join(" ");return e.jsxs("div",{className:r.field,children:[e.jsx("label",{htmlFor:i,children:t}),a&&e.jsx("p",{id:s,className:r.hint,children:a}),l({id:i,className:r.input,"aria-invalid":!!n,"aria-describedby":u||void 0}),n&&e.jsx("p",{id:d,className:r.error,children:n})]})}o.__docgenInfo={description:"Wraps any input with a label, an optional hint and an error message.",methods:[],displayName:"Field",props:{label:{required:!0,tsType:{name:"string"},description:""},hint:{required:!1,tsType:{name:"string"},description:""},error:{required:!1,tsType:{name:"string"},description:""},children:{required:!0,tsType:{name:"signature",type:"function",raw:`(inputProps: {
+  id: string;
+  className: string | undefined;
+  'aria-invalid': boolean;
+  'aria-describedby': string | undefined;
+}) => ReactNode`,signature:{arguments:[{type:{name:"signature",type:"object",raw:`{
+  id: string;
+  className: string | undefined;
+  'aria-invalid': boolean;
+  'aria-describedby': string | undefined;
+}`,signature:{properties:[{key:"id",value:{name:"string",required:!0}},{key:"className",value:{name:"union",raw:"string | undefined",elements:[{name:"string"},{name:"undefined"}],required:!0}},{key:"aria-invalid",value:{name:"boolean",required:!0}},{key:"aria-describedby",value:{name:"union",raw:"string | undefined",elements:[{name:"string"},{name:"undefined"}],required:!0}}]}},name:"inputProps"}],return:{name:"ReactNode"}}},description:"Receives the props that connect the input to its label, hint and error."}}};const _={component:o,args:{label:"Amount",children:t=>e.jsx("input",{...t,type:"text",inputMode:"decimal"})}},q={},v={args:{hint:"In Canadian dollars"}},x={args:{hint:"In Canadian dollars",error:"Enter an amount above $0."}},N=["Plain","WithHint","WithError"];export{q as Plain,x as WithError,v as WithHint,N as __namedExportsOrder,_ as default};

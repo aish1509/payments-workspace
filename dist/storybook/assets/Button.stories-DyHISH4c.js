@@ -1,0 +1,1 @@
+import{B as r}from"./Button-Ddd_1983.js";import"./jsx-runtime-u17CrQMm.js";const n={component:r,args:{children:"Set up payment"}},s={},e={args:{variant:"secondary",children:"Back"}},o={args:{isBusy:!0,busyLabel:"Setting up…"}},c=["Primary","Secondary","Busy"];export{o as Busy,s as Primary,e as Secondary,c as __namedExportsOrder,n as default};
