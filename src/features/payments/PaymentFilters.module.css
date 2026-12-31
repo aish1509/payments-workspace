@@ -1,0 +1,46 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-bottom: 24px;
+}
+
+.search {
+  flex: 0 1 320px;
+}
+
+.statuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.statuses button {
+  min-height: 44px;
+  padding-inline: 16px;
+  border: 2px solid var(--green);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--green);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.statuses button[aria-pressed='true'] {
+  background: var(--green);
+  color: var(--white);
+}
+
+.statuses span {
+  margin-left: 4px;
+  font-weight: 400;
+}
+
+@media (max-width: 480px) {
+  .search {
+    flex-basis: 100%;
+  }
+}
